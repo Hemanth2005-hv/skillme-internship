@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A clean, responsive weather dashboard with a seven-day forecast for Hyderabad."
+    />
+    <meta name="theme-color" content="#f4f8fc" />
+    <title>WeatherNow — Your day, at a glance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="WeatherNow home">
+          <span class="brand__mark" aria-hidden="true">☀</span>
+          <span class="brand__name">Weather<span>Now</span></span>
+        </a>
+      </header>
+
+      <main>
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div>
+            <h1 id="welcome-title">Good day, Hyderabad <span aria-hidden="true">✦</span></h1>
+          </div>
+          <time class="date-pill" datetime="2026-12-02">
+            <span class="date-pill__icon" aria-hidden="true">▦</span>
+            Wednesday, December 2
+          </time>
+        </section>
+
+        <section class="search-panel" aria-labelledby="search-title">
+          <div class="search-panel__intro">
+            <span class="search-panel__icon" aria-hidden="true">⌕</span>
+            <div>
+              <h2 id="search-title">Explore a city</h2>
+              <p>Find a place and see what its weather is like.</p>
+            </div>
+          </div>
+          <form class="search-form" id="city-search-form" novalidate>
+            <label class="sr-only" for="city-input">City name</label>
+            <span class="search-form__magnifier" aria-hidden="true">⌕</span>
+            <input
+              id="city-input"
+              name="city"
+              type="text"
+              placeholder="Try a city, e.g. London"
+              autocomplete="address-level2"
+              aria-describedby="search-message"
+            />
+            <button class="button button--primary" type="submit">
+              Search <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p class="search-message" id="search-message" role="status" aria-live="polite">
+            Showing sample weather for Hyderabad.
+          </p>
+        </section>
+
+        <section class="current-section" aria-labelledby="current-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">RIGHT NOW</p>
+              <h2 id="current-title">Current weather</h2>
+            </div>
+            <span class="updated-label"><span aria-hidden="true">●</span> Sample conditions</span>
+          </div>
+
+          <div class="current-grid">
+            <article class="weather-card" aria-label="Current weather in Hyderabad">
+              <div class="weather-card__top">
+                <div>
+                  <p class="weather-card__label">TODAY IN</p>
+                  <h3 class="weather-card__city">Hyderabad<span>, IN</span></h3>
+                </div>
+                <div class="weather-card__scene" role="img" aria-label="Sunny weather illustration">
+                  <span class="scene__ring scene__ring--one"></span>
+                  <span class="scene__ring scene__ring--two"></span>
+                  <span class="scene__sun"></span>
+                  <span class="scene__cloud">
+                    <span class="scene__cloud-puff"></span>
+                  </span>
+                </div>
+              </div>
+              <div class="weather-card__main">
+                <p class="weather-card__temperature">32<span>°</span></p>
+                <div class="weather-card__condition">
+                  <span class="weather-card__condition-name">Sunny</span>
+                  <span>Feels like 34°</span>
+                </div>
+              </div>
+              <div class="weather-card__bottom">
+                <span>☀ &nbsp; A bright, beautiful day</span>
+                <span class="weather-card__high-low">H: 34° &nbsp; L: 24°</span>
+              </div>
+            </article>
+
+            <div class="details-grid" aria-label="Additional weather details">
+              <article class="detail-card">
+                <span class="detail-card__icon detail-card__icon--wind" aria-hidden="true">↗</span>
+                <p class="detail-card__label">WIND SPEED</p>
+                <p class="detail-card__value">12 <span>km/h</span></p>
+                <p class="detail-card__note">Gentle breeze</p>
+              </article>
+              <article class="detail-card">
+                <span class="detail-card__icon detail-card__icon--humidity" aria-hidden="true">◌</span>
+                <p class="detail-card__label">HUMIDITY</p>
+                <p class="detail-card__value">45<span>%</span></p>
+                <p class="detail-card__note">Comfortable</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="forecast-section" aria-labelledby="forecast-title">
+          <div class="section-heading section-heading--forecast">
+            <div>
+              <p class="eyebrow">PLAN AHEAD</p>
+              <h2 id="forecast-title">7-day forecast</h2>
+            </div>
+            <span class="forecast-hint"><span aria-hidden="true">↔</span> Scroll to explore</span>
+          </div>
+          <div class="forecast-list" role="list" aria-label="Seven-day weather forecast">
+            <article class="forecast-card forecast-card--today" role="listitem">
+              <span class="forecast-card__day">Monday</span>
+              <span class="forecast-card__icon" role="img" aria-label="Sunny">☀️</span>
+              <span class="forecast-card__condition">Sunny</span>
+              <span class="forecast-card__temps"><strong>32°</strong><span>24°</span></span>
+            </article>
+            <article class="forecast-card" role="listitem">
+              <span class="forecast-card__day">Tuesday</span>
+              <span class="forecast-card__icon" role="img" aria-label="Cloudy">☁️</span>
+              <span class="forecast-card__condition">Cloudy</span>
+              <span class="forecast-card__temps"><strong>29°</strong><span>22°</span></span>
+            </article>
+            <article class="forecast-card" role="listitem">
+              <span class="forecast-card__day">Wednesday</span>
+              <span class="forecast-card__icon" role="img" aria-label="Rainy">🌧️</span>
+              <span class="forecast-card__condition">Rainy</span>
+              <span class="forecast-card__temps"><strong>27°</strong><span>21°</span></span>
+            </article>
+            <article class="forecast-card" role="listitem">
+              <span class="forecast-card__day">Thursday</span>
+              <span class="forecast-card__icon" role="img" aria-label="Sunny">☀️</span>
+              <span class="forecast-card__condition">Sunny</span>
+              <span class="forecast-card__temps"><strong>31°</strong><span>23°</span></span>
+            </article>
+            <article class="forecast-card" role="listitem">
+              <span class="forecast-card__day">Friday</span>
+              <span class="forecast-card__icon" role="img" aria-label="Cloudy">☁️</span>
+              <span class="forecast-card__condition">Cloudy</span>
+              <span class="forecast-card__temps"><strong>30°</strong><span>22°</span></span>
+            </article>
+            <article class="forecast-card" role="listitem">
+              <span class="forecast-card__day">Saturday</span>
+              <span class="forecast-card__icon" role="img" aria-label="Sunny">☀️</span>
+              <span class="forecast-card__condition">Sunny</span>
+              <span class="forecast-card__temps"><strong>33°</strong><span>25°</span></span>
+            </article>
+            <article class="forecast-card" role="listitem">
+              <span class="forecast-card__day">Sunday</span>
+              <span class="forecast-card__icon" role="img" aria-label="Rainy">🌧️</span>
+              <span class="forecast-card__condition">Rainy</span>
+              <span class="forecast-card__temps"><strong>26°</strong><span>20°</span></span>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand brand--footer" href="#" aria-label="WeatherNow home">
+          <span class="brand__mark" aria-hidden="true">☀</span>
+          <span class="brand__name">Weather<span>Now</span></span>
+        </a>
+        <p>Made for brighter days. <span aria-hidden="true">✦</span></p>
+        <span class="footer__note">WEEK 1 · STATIC DEMO</span>
+      </footer>
+    </div>
+  </body>
+</html>

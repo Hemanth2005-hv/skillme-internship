@@ -644,29 +644,37 @@ a:focus-visible {
   min-width: 0;
   overflow: hidden;
   padding: 21px 19px;
-  border: 1px solid rgb(232 238 245 / 85%);
+  border: 1px solid var(--detail-border, rgb(232 238 245 / 85%));
   border-radius: var(--radius-medium);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  background: var(--detail-surface, var(--color-surface));
+  box-shadow: var(--detail-shadow, var(--shadow-card));
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
 .detail-card::before {
   position: absolute;
   inset: 0 0 auto;
-  height: 3px;
+  height: 4px;
   background: var(--detail-accent);
   content: "";
 }
 
 .detail-card--wind {
-  --detail-accent: #4b89ef;
-  --detail-border-hover: #bdd3f7;
+  --detail-accent: #3478f6;
+  --detail-border: #c3d8ff;
+  --detail-border-hover: #8eb6ff;
+  --detail-surface: linear-gradient(145deg, #f8fbff 0%, #e8f1ff 100%);
+  --detail-shadow: 0 12px 30px rgb(52 120 246 / 12%);
+  --detail-shadow-hover: 0 18px 38px rgb(52 120 246 / 22%);
 }
 
 .detail-card--humidity {
-  --detail-accent: #35ad9c;
-  --detail-border-hover: #b7e5df;
+  --detail-accent: #0a9f88;
+  --detail-border: #bce9df;
+  --detail-border-hover: #83d2c2;
+  --detail-surface: linear-gradient(145deg, #f6fffc 0%, #e2f8f2 100%);
+  --detail-shadow: 0 12px 30px rgb(10 159 136 / 11%);
+  --detail-shadow-hover: 0 18px 38px rgb(10 159 136 / 20%);
 }
 
 .detail-card:hover,
@@ -677,6 +685,7 @@ a:focus-visible {
 
 .detail-card:hover {
   border-color: var(--detail-border-hover);
+  box-shadow: var(--detail-shadow-hover);
 }
 
 .detail-card__icon {
@@ -690,18 +699,18 @@ a:focus-visible {
 }
 
 .detail-card__icon--wind {
-  background: #eaf3ff;
-  color: #4b89ef;
+  background: #d7e7ff;
+  color: #2164d5;
 }
 
 .detail-card__icon--humidity {
-  background: #e7f8f6;
-  color: #35ad9c;
+  background: #c9f0e6;
+  color: #087c6b;
 }
 
 .detail-card__label {
   margin: 0 0 7px;
-  color: #718198;
+  color: #52657e;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.1px;
@@ -717,7 +726,7 @@ a:focus-visible {
 
 .detail-card__value span {
   margin-left: 3px;
-  color: #8795a9;
+  color: #63758c;
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
@@ -726,7 +735,7 @@ a:focus-visible {
 
 .detail-card__note {
   margin: 4px 0 0;
-  color: #718198;
+  color: #5d7088;
   font-size: 11px;
   font-weight: 500;
 }

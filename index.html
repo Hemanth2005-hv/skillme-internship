@@ -30,7 +30,10 @@
       <main>
         <section class="welcome" aria-labelledby="welcome-title">
           <div>
-            <h1 id="welcome-title">Good day, Hyderabad <span aria-hidden="true">✦</span></h1>
+            <h1 id="welcome-title">
+              Good day, <span class="welcome__city" id="welcome-city">Hyderabad</span>
+              <span aria-hidden="true">✦</span>
+            </h1>
           </div>
           <time class="date-pill" datetime="2026-12-02">
             <span class="date-pill__icon" aria-hidden="true">▦</span>
@@ -72,35 +75,40 @@
               <p class="eyebrow">RIGHT NOW</p>
               <h2 id="current-title">Current weather</h2>
             </div>
-            <span class="updated-label"><span aria-hidden="true">●</span> Sample conditions</span>
+            <div class="section-heading__actions">
+              <span class="updated-label"><span aria-hidden="true">●</span> Sample conditions</span>
+              <button
+                class="button button--unit"
+                id="unit-toggle"
+                type="button"
+                aria-label="Switch temperatures to Fahrenheit"
+                aria-pressed="false"
+              >
+                °C
+              </button>
+            </div>
           </div>
 
           <div class="current-grid">
-            <article class="weather-card" aria-label="Current weather in Hyderabad">
+            <article class="weather-card" aria-label="Current weather">
               <div class="weather-card__top">
                 <div>
                   <p class="weather-card__label">TODAY IN</p>
-                  <h3 class="weather-card__city">Hyderabad<span>, IN</span></h3>
+                  <h3 class="weather-card__city" id="current-city">Hyderabad</h3>
                 </div>
-                <div class="weather-card__scene" role="img" aria-label="Sunny weather illustration">
-                  <span class="scene__ring scene__ring--one"></span>
-                  <span class="scene__ring scene__ring--two"></span>
-                  <span class="scene__sun"></span>
-                  <span class="scene__cloud">
-                    <span class="scene__cloud-puff"></span>
-                  </span>
-                </div>
+                <span class="weather-card__icon" id="current-weather-icon" role="img" aria-label="Sunny weather">☀️</span>
               </div>
               <div class="weather-card__main">
-                <p class="weather-card__temperature">32<span>°</span></p>
+                <p class="weather-card__temperature" aria-label="Current temperature">
+                  <span id="current-temperature">32</span><span id="temperature-unit">°C</span>
+                </p>
                 <div class="weather-card__condition">
-                  <span class="weather-card__condition-name">Sunny</span>
-                  <span>Feels like 34°</span>
+                  <span class="weather-card__condition-name" id="current-condition">Sunny</span>
+                  <span>Sample conditions</span>
                 </div>
               </div>
               <div class="weather-card__bottom">
-                <span>☀ &nbsp; A bright, beautiful day</span>
-                <span class="weather-card__high-low">H: 34° &nbsp; L: 24°</span>
+                <span id="current-summary">Sample weather for demonstration</span>
               </div>
             </article>
 
@@ -108,13 +116,13 @@
               <article class="detail-card">
                 <span class="detail-card__icon detail-card__icon--wind" aria-hidden="true">↗</span>
                 <p class="detail-card__label">WIND SPEED</p>
-                <p class="detail-card__value">12 <span>km/h</span></p>
+                <p class="detail-card__value"><span id="wind-speed">12</span> <span>km/h</span></p>
                 <p class="detail-card__note">Gentle breeze</p>
               </article>
               <article class="detail-card">
                 <span class="detail-card__icon detail-card__icon--humidity" aria-hidden="true">◌</span>
                 <p class="detail-card__label">HUMIDITY</p>
-                <p class="detail-card__value">45<span>%</span></p>
+                <p class="detail-card__value"><span id="humidity">45</span><span>%</span></p>
                 <p class="detail-card__note">Comfortable</p>
               </article>
             </div>
@@ -129,50 +137,12 @@
             </div>
             <span class="forecast-hint"><span aria-hidden="true">↔</span> Scroll to explore</span>
           </div>
-          <div class="forecast-list" role="list" aria-label="Seven-day weather forecast">
-            <article class="forecast-card forecast-card--today" role="listitem">
-              <span class="forecast-card__day">Monday</span>
-              <span class="forecast-card__icon" role="img" aria-label="Sunny">☀️</span>
-              <span class="forecast-card__condition">Sunny</span>
-              <span class="forecast-card__temps"><strong>32°</strong><span>24°</span></span>
-            </article>
-            <article class="forecast-card" role="listitem">
-              <span class="forecast-card__day">Tuesday</span>
-              <span class="forecast-card__icon" role="img" aria-label="Cloudy">☁️</span>
-              <span class="forecast-card__condition">Cloudy</span>
-              <span class="forecast-card__temps"><strong>29°</strong><span>22°</span></span>
-            </article>
-            <article class="forecast-card" role="listitem">
-              <span class="forecast-card__day">Wednesday</span>
-              <span class="forecast-card__icon" role="img" aria-label="Rainy">🌧️</span>
-              <span class="forecast-card__condition">Rainy</span>
-              <span class="forecast-card__temps"><strong>27°</strong><span>21°</span></span>
-            </article>
-            <article class="forecast-card" role="listitem">
-              <span class="forecast-card__day">Thursday</span>
-              <span class="forecast-card__icon" role="img" aria-label="Sunny">☀️</span>
-              <span class="forecast-card__condition">Sunny</span>
-              <span class="forecast-card__temps"><strong>31°</strong><span>23°</span></span>
-            </article>
-            <article class="forecast-card" role="listitem">
-              <span class="forecast-card__day">Friday</span>
-              <span class="forecast-card__icon" role="img" aria-label="Cloudy">☁️</span>
-              <span class="forecast-card__condition">Cloudy</span>
-              <span class="forecast-card__temps"><strong>30°</strong><span>22°</span></span>
-            </article>
-            <article class="forecast-card" role="listitem">
-              <span class="forecast-card__day">Saturday</span>
-              <span class="forecast-card__icon" role="img" aria-label="Sunny">☀️</span>
-              <span class="forecast-card__condition">Sunny</span>
-              <span class="forecast-card__temps"><strong>33°</strong><span>25°</span></span>
-            </article>
-            <article class="forecast-card" role="listitem">
-              <span class="forecast-card__day">Sunday</span>
-              <span class="forecast-card__icon" role="img" aria-label="Rainy">🌧️</span>
-              <span class="forecast-card__condition">Rainy</span>
-              <span class="forecast-card__temps"><strong>26°</strong><span>20°</span></span>
-            </article>
-          </div>
+          <div
+            class="forecast-list"
+            id="forecast-list"
+            role="list"
+            aria-label="Seven-day weather forecast"
+          ></div>
         </section>
       </main>
 
@@ -182,7 +152,7 @@
           <span class="brand__name">Weather<span>Now</span></span>
         </a>
         <p>Made for brighter days. <span aria-hidden="true">✦</span></p>
-        <span class="footer__note">WEEK 1 · STATIC DEMO</span>
+        <span class="footer__note">WEEK 2 · DYNAMIC DEMO</span>
       </footer>
     </div>
   </body>

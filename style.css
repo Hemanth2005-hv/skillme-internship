@@ -1063,3 +1063,97 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+.welcome h1 .welcome__city {
+  color: inherit;
+  font-size: inherit;
+  vertical-align: baseline;
+}
+
+.section-heading__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.button--unit {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #dce7f5;
+  background: rgb(255 255 255 / 78%);
+  color: var(--color-primary);
+}
+
+.button--unit:hover {
+  transform: translateY(-1px);
+  border-color: #b7d0f4;
+  background: #fff;
+  box-shadow: 0 5px 13px rgb(52 120 246 / 10%);
+}
+
+.button--unit:focus-visible {
+  outline: 3px solid #9dbfff;
+  outline-offset: 3px;
+}
+
+.weather-card__icon {
+  margin: -4px 8px 0 0;
+  filter: drop-shadow(0 6px 9px rgb(20 49 98 / 18%));
+  font-size: 51px;
+  line-height: 1;
+}
+
+.weather-card__temperature > #current-temperature {
+  display: inline-block;
+  margin-left: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  vertical-align: baseline;
+}
+
+.weather-card__temperature > #temperature-unit {
+  margin-left: 2px;
+  font-size: clamp(29px, 5vw, 43px);
+  letter-spacing: -2px;
+  vertical-align: 18px;
+}
+
+body.weather--sunny {
+  background:
+    radial-gradient(ellipse at 86% 12%, rgb(255 224 160 / 42%), transparent 18rem),
+    radial-gradient(ellipse at 82% 16%, rgb(155 200 255 / 38%), transparent 30rem),
+    linear-gradient(145deg, #fffaf0 0%, #f7f9fc 64%, #eef5fc 100%);
+}
+
+body.weather--cloudy {
+  background:
+    radial-gradient(ellipse at 86% 12%, rgb(190 205 220 / 34%), transparent 18rem),
+    linear-gradient(145deg, #f3f6fa 0%, #edf2f7 64%, #e8eff6 100%);
+}
+
+body.weather--rainy {
+  background:
+    radial-gradient(ellipse at 86% 12%, rgb(134 178 219 / 30%), transparent 18rem),
+    linear-gradient(145deg, #edf5fc 0%, #e8f0f8 64%, #e1edf7 100%);
+}
+
+@media (max-width: 620px) {
+  .section-heading__actions {
+    gap: 8px;
+  }
+
+  .updated-label {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .button--unit {
+    min-height: 34px;
+    padding-inline: 10px;
+  }
+
+  .weather-card__temperature > #temperature-unit {
+    font-size: 34px;
+    vertical-align: 15px;
+  }
+}

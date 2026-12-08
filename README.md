@@ -1,25 +1,26 @@
-# WeatherNow – Modern Weather Dashboard
+# WeatherNow – Dynamic Weather Dashboard
 
 ## Project overview
 
-WeatherNow is a responsive, static weather dashboard created for the Week 1 milestone of the SkillMe Full Stack Developer internship. It presents sample current conditions for Hyderabad and a seven-day forecast. The city search demonstrates input validation and a friendly response; it does not fetch weather data.
+WeatherNow is a responsive sample weather dashboard for the SkillMe Full Stack Developer internship. Week 2 upgrades the Week 1 static interface with JavaScript data objects, dynamic DOM rendering, a Celsius/Fahrenheit toggle, and city search. It intentionally uses sample data only; it does not connect to a weather API.
 
 ## Features
 
-- Clean dashboard with a blue, white, and light-background palette.
-- Current conditions for Hyderabad: 32°C, Sunny, wind speed 12 km/h, and humidity 45%.
-- Exactly seven consistently styled forecast cards with sample daily high and low temperatures.
-- Responsive layouts for desktop, tablet, and mobile, with horizontally scrollable forecast cards on smaller screens.
-- Semantic HTML, an accessible city input label, keyboard focus styles, and a live search message.
-- Vanilla JavaScript validates the city input and clearly identifies search as a preview without a weather API.
+- Dynamic current weather with city, temperature, condition, weather emoji, wind speed, and humidity.
+- Seven forecast cards generated from a JavaScript array.
+- Celsius/Fahrenheit toggle that always converts from the original Celsius sample values.
+- City search with empty-input validation and sample-only results.
+- Sunny, cloudy, and rainy background themes.
+- Responsive layouts and horizontally scrollable forecast cards on smaller screens.
+- Semantic HTML, keyboard focus styles, and accessible status messages.
 
-## Technologies used
+## Technologies
 
 - HTML5
 - CSS3 (custom properties, Flexbox, and CSS Grid)
-- Vanilla JavaScript
+- Vanilla JavaScript and DOM manipulation
 
-## Folder structure
+## Project files
 
 ```text
 SkillMe-Weather-App/
@@ -29,34 +30,37 @@ SkillMe-Weather-App/
 └── README.md
 ```
 
-## How to run the application
+## Run in Visual Studio Code
 
-1. Open the `SkillMe-Weather-App` folder in Visual Studio Code.
-2. Open `index.html` in a browser to run the page.
-3. Optionally install the **Live Server** extension, right-click `index.html`, and choose **Open with Live Server** to preview changes as you edit.
-4. Enter a city in the search field and choose **Search**. An empty field displays a validation message; a city name displays a friendly preview message. The sample Hyderabad weather remains unchanged.
+1. Open the `SkillMe-Weather-App` folder in VS Code.
+2. Open `index.html` in a browser, or install the **Live Server** extension and choose **Open with Live Server** from the editor context menu.
+3. Use the search field to enter a city. The city labels update, while the dashboard continues to show the same clearly identified sample conditions.
+4. Choose the temperature button to switch between Celsius and Fahrenheit. Choose it again to return to Celsius.
 
 No package installation, build step, API key, or server is required. The selected display font is loaded from Google Fonts when an internet connection is available; local fallback fonts are used otherwise.
 
-## File guide
+## JavaScript guide
 
-- `index.html` — semantic dashboard structure, sample weather content, search form, and seven forecast cards.
-- `style.css` — design tokens, reusable component classes, interaction states, and responsive layouts.
-- `script.js` — city input validation and accessible feedback; the submit handler is the future integration point for a weather API.
-- `README.md` — project setup, feature, and milestone documentation.
+- `sampleWeather` stores current conditions and exactly seven forecast entries. All stored temperatures are Celsius.
+- `getWeatherEmoji(condition)` returns the corresponding weather emoji for sunny, cloudy, rain, storm, snow, and clear conditions.
+- `toFahrenheit(celsius)` applies `(celsius * 9 / 5) + 32`.
+- `formatTemperature(celsius)` formats a Celsius source value for the currently selected unit.
+- `renderCurrent(data)` updates the current-weather card, city labels, emoji, details, and condition-based background.
+- `renderForecast(days)` creates all forecast cards with a template literal.
+- `renderWeather()` re-renders the current conditions and forecast after a unit change, without modifying the source temperatures.
+- The search form prevents page reload, validates blank input, and updates the displayed city using the sample weather object.
 
-## Internship milestone
+## SkillMe internship milestone
 
-**SkillMe Full Stack Developer Internship — Week 1**
+**Full Stack Developer Internship — Week 2**
 
-### Completion checklist
+- [x] Sample current weather object and seven-entry forecast array created.
+- [x] Current conditions and forecast render dynamically.
+- [x] Weather emoji mapping implemented.
+- [x] Celsius/Fahrenheit toggle updates current and forecast temperatures.
+- [x] Search validation and city-name updates implemented without API integration.
+- [x] Responsive design and mobile forecast scrolling maintained.
+- [x] HTML, CSS, and JavaScript remain in separate files.
+- [x] Requirement checks and Git commit completed.
 
-- [x] Static dashboard built with HTML5, CSS3, and Vanilla JavaScript.
-- [x] City search form uses a visible label, basic validation, and friendly feedback.
-- [x] Hyderabad current-weather card shows all requested sample conditions.
-- [x] Seven-day forecast includes exactly seven cards and the supplied sample temperatures.
-- [x] Responsive desktop, tablet, and mobile layouts; forecast scrolls horizontally on smaller screens.
-- [x] HTML, CSS, and JavaScript are separate, with no weather API integration.
-- [x] Project documentation and browser setup instructions are included.
-
-Suggested commit message: `Week 1: Build responsive static weather dashboard UI`
+Suggested commit message: `Week 2: Implement dynamic weather rendering and temperature conversion`

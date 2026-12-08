@@ -290,13 +290,21 @@ a {
   gap: 10px;
 }
 
+.search-form__field {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
 .search-form__magnifier {
   position: absolute;
-  margin-left: 15px;
+  top: 50%;
+  left: 15px;
   color: #91a0b4;
   font-size: 22px;
   line-height: 1;
   pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .search-form input {
@@ -317,9 +325,13 @@ a {
   color: #a1acbc;
 }
 
-.search-form input:focus {
+.search-form__field:focus-within input {
   border-color: #8db4ff;
   background: #fff;
+}
+
+.search-form__field:focus-within {
+  border-radius: var(--radius-small);
   box-shadow: 0 0 0 3px rgb(52 120 246 / 12%);
 }
 
@@ -937,7 +949,7 @@ a:focus-visible {
     gap: 8px;
   }
 
-  .search-form input {
+  .search-form__field {
     flex: 1 1 160px;
   }
 

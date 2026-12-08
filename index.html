@@ -51,15 +51,17 @@
           </div>
           <form class="search-form" id="city-search-form" novalidate>
             <label class="sr-only" for="city-input">City name</label>
-            <span class="search-form__magnifier" aria-hidden="true">⌕</span>
-            <input
-              id="city-input"
-              name="city"
-              type="text"
-              placeholder="Try a city, e.g. London"
-              autocomplete="address-level2"
-              aria-describedby="search-message"
-            />
+            <div class="search-form__field">
+              <span class="search-form__magnifier" aria-hidden="true">⌕</span>
+              <input
+                id="city-input"
+                name="city"
+                type="text"
+                placeholder="Try a city, e.g. London"
+                autocomplete="address-level2"
+                aria-describedby="search-message"
+              />
+            </div>
             <button class="button button--primary" type="submit">
               Search <span aria-hidden="true">→</span>
             </button>

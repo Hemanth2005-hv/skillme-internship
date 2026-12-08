@@ -17,6 +17,14 @@ const sampleWeather = {
   ],
 };
 
+const fiveDayForecast = [
+  { date: "Today", condition: "sunny", maxTemp: 32, minTemp: 24 },
+  { date: "Tue", condition: "cloudy", maxTemp: 29, minTemp: 22 },
+  { date: "Wed", condition: "rain", maxTemp: 27, minTemp: 21 },
+  { date: "Thu", condition: "storm", maxTemp: 25, minTemp: 20 },
+  { date: "Fri", condition: "snow", maxTemp: 23, minTemp: 18 },
+];
+
 let unit = "C";
 let activeCity = sampleWeather.current.city;
 
@@ -33,6 +41,7 @@ const windSpeed = document.querySelector("#wind-speed");
 const humidity = document.querySelector("#humidity");
 const unitToggle = document.querySelector("#unit-toggle");
 const forecastList = document.querySelector("#forecast-list");
+const fiveDayForecastList = document.querySelector("#five-day-forecast-list");
 
 function getWeatherEmoji(condition) {
   const emojiByCondition = {
@@ -110,6 +119,28 @@ function renderForecast(days) {
     .join("");
 }
 
+function renderFiveDayForecast(days) {
+  fiveDayForecastList.innerHTML = days
+    .map((day) => {
+      const maxTemperature = formatTemperature(day.maxTemp);
+      const minTemperature = formatTemperature(day.minTemp);
+      const conditionLabel = formatCondition(day.condition);
+
+      return `
+        <article class="forecast-card" role="listitem">
+          <span class="forecast-card__day">${day.date}</span>
+          <span class="forecast-card__icon" role="img" aria-label="${conditionLabel}">${getWeatherEmoji(day.condition)}</span>
+          <span class="forecast-card__condition">${conditionLabel}</span>
+          <span class="forecast-card__temps">
+            <strong>${maxTemperature.value}${maxTemperature.unit}</strong>
+            <span>${minTemperature.value}${minTemperature.unit}</span>
+          </span>
+        </article>
+      `;
+    })
+    .join("");
+}
+
 function updateUnitToggle() {
   const nextUnit = unit === "C" ? "F" : "C";
   unitToggle.textContent = `°${unit}`;
@@ -120,6 +151,7 @@ function updateUnitToggle() {
 function renderWeather() {
   renderCurrent({ ...sampleWeather.current, city: activeCity });
   renderForecast(sampleWeather.daily);
+  renderFiveDayForecast(fiveDayForecast);
   updateUnitToggle();
 }
 

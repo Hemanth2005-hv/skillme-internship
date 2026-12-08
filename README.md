@@ -8,6 +8,7 @@ WeatherNow is a responsive sample weather dashboard for the SkillMe Full Stack D
 
 - Dynamic current weather with city, temperature, condition, weather emoji, wind speed, and humidity.
 - Seven forecast cards generated from a JavaScript array.
+- Separate five-day forecast generated from a JavaScript array.
 - Celsius/Fahrenheit toggle that always converts from the original Celsius sample values.
 - City search with empty-input validation and sample-only results.
 - Sunny, cloudy, and rainy background themes.
@@ -47,6 +48,7 @@ No package installation, build step, API key, or server is required. The selecte
 - `formatTemperature(celsius)` formats a Celsius source value for the currently selected unit.
 - `renderCurrent(data)` updates the current-weather card, city labels, emoji, details, and condition-based background.
 - `renderForecast(days)` creates all forecast cards with a template literal.
+- `renderFiveDayForecast(days)` creates the separate five-day outlook cards with the same reusable forecast-card styling.
 - `renderWeather()` re-renders the current conditions and forecast after a unit change, without modifying the source temperatures.
 - The search form prevents page reload, validates blank input, and updates the displayed city using the sample weather object.
 
@@ -58,6 +60,7 @@ No package installation, build step, API key, or server is required. The selecte
 - [x] Current conditions and forecast render dynamically.
 - [x] Weather emoji mapping implemented.
 - [x] Celsius/Fahrenheit toggle updates current and forecast temperatures.
+- [x] Separate 5-day forecast added alongside the 7-day forecast.
 - [x] Search validation and city-name updates implemented without API integration.
 - [x] Responsive design and mobile forecast scrolling maintained.
 - [x] HTML, CSS, and JavaScript remain in separate files.

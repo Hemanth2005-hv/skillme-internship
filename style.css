@@ -779,6 +779,14 @@ a:focus-visible {
   color: #9aa6b5;
 }
 
+.forecast-list--five-day {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.five-day-section {
+  margin-top: 28px;
+}
+
 .footer {
   display: flex;
   align-items: center;

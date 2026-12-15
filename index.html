@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="#" aria-label="WeatherNow home">
@@ -153,11 +153,16 @@
       </main>
 
       <footer class="footer">
-        <a class="brand brand--footer" href="#" aria-label="WeatherNow home">
+        <a class="brand brand--footer" href="#top" aria-label="WeatherNow home">
           <span class="brand__mark" aria-hidden="true">☀</span>
           <span class="brand__name">Weather<span>Now</span></span>
         </a>
-        <p>Made for brighter days. <span aria-hidden="true">✦</span></p>
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <a href="#top">Home</a>
+          <a href="#search-title">Search</a>
+          <a href="#current-title">Current weather</a>
+          <a href="#forecast-title">Forecast</a>
+        </nav>
         <span class="footer__note">WEEK 3 · LIVE WEATHER</span>
       </footer>
     </div>

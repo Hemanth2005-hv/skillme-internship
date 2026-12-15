@@ -373,6 +373,23 @@ a:focus-visible {
   transform: translateY(0);
 }
 
+.button--secondary {
+  border: 1px solid #dce7f5;
+  background: #f8fbff;
+  color: var(--color-primary);
+}
+
+.button--secondary:hover {
+  border-color: #b7d0f4;
+  background: #fff;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
 .search-message {
   grid-column: 2;
   min-height: 15px;

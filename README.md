@@ -1,26 +1,62 @@
-# WeatherNow – Dynamic Weather Dashboard
+# WeatherNow – Real-Time Weather Dashboard
 
-## Project overview
+## Project Overview
 
-WeatherNow is a responsive sample weather dashboard for the SkillMe Full Stack Developer internship. Week 2 upgrades the Week 1 static interface with JavaScript data objects, dynamic DOM rendering, a Celsius/Fahrenheit toggle, and city search. It intentionally uses sample data only; it does not connect to a weather API.
+WeatherNow is a responsive weather dashboard completed for the SkillMe Full Stack Developer internship. It uses real-time weather data from Open-Meteo and preserves the dynamic weather experience developed during Week 2.
 
 ## Features
 
-- Dynamic current weather with city, temperature, condition, weather emoji, wind speed, and humidity.
-- Seven forecast cards generated from a JavaScript array.
-- Celsius/Fahrenheit toggle that always converts from the original Celsius sample values.
-- City search with empty-input validation and sample-only results.
-- Sunny, cloudy, and rainy background themes.
-- Responsive layouts and horizontally scrollable forecast cards on smaller screens.
-- Semantic HTML, keyboard focus styles, and accessible status messages.
+- City search through the Open-Meteo Geocoding API.
+- Real-time current temperature, condition, wind speed, and humidity.
+- Exactly seven daily forecast cards.
+- Open-Meteo weather-code mapping with readable descriptions and emojis.
+- Celsius/Fahrenheit toggle that converts directly from original Celsius API values.
+- Loading, empty-input, city-not-found, network, API, and incomplete-data states.
+- Optional browser geolocation with permission and availability handling.
+- Responsive layout and horizontally scrollable forecasts on mobile.
 
 ## Technologies
 
 - HTML5
-- CSS3 (custom properties, Flexbox, and CSS Grid)
-- Vanilla JavaScript and DOM manipulation
+- CSS3, Flexbox, and CSS Grid
+- Vanilla JavaScript ES6+
+- Fetch API and async/await
+- Open-Meteo Geocoding and Forecast REST APIs
+- Git and GitHub
 
-## Project files
+No API key or backend service is required.
+
+## Open-Meteo API Integration
+
+1. Enter a city name.
+2. `getCoordinates(city)` calls the Geocoding API and retrieves its latitude and longitude.
+3. `getWeather(lat, lon)` requests current conditions and seven daily forecast records.
+4. `mapWeatherResponse(location, forecast)` converts Open-Meteo fields into the existing `weatherData` structure.
+5. Existing rendering functions update the dashboard and forecast cards.
+
+Example endpoints:
+
+- `https://geocoding-api.open-meteo.com/v1/search?name=Hyderabad&count=1&language=en&format=json`
+- `https://api.open-meteo.com/v1/forecast?latitude=17.385&longitude=78.486&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`
+
+## Installation
+
+No package installation or build step is required.
+
+1. Clone or open the existing WeatherNow repository.
+2. Open the `SkillMe-Weather-App` folder.
+3. Open `index.html` directly in a browser, or use the VS Code Live Server extension.
+4. An internet connection is required for live Open-Meteo requests.
+
+## How to Run
+
+- Search for Hyderabad, Bangalore, Chennai, Pune, or another city.
+- Search for a fake city to verify city-not-found handling.
+- Submit an empty field to verify validation.
+- Use the `°C`/`°F` button to switch temperature units.
+- Use **Use my location** to fetch weather using browser geolocation.
+
+## Project Structure
 
 ```text
 SkillMe-Weather-App/
@@ -30,37 +66,28 @@ SkillMe-Weather-App/
 └── README.md
 ```
 
-## Run in Visual Studio Code
+## JavaScript Guide
 
-1. Open the `SkillMe-Weather-App` folder in VS Code.
-2. Open `index.html` in a browser, or install the **Live Server** extension and choose **Open with Live Server** from the editor context menu.
-3. Use the search field to enter a city. The city labels update, while the dashboard continues to show the same clearly identified sample conditions.
-4. Choose the temperature button to switch between Celsius and Fahrenheit. Choose it again to return to Celsius.
+- `getCoordinates(city)` performs geocoding and validates API results.
+- `getWeather(lat, lon)` fetches the current weather and seven-day forecast.
+- `mapWeatherResponse(location, forecast)` validates and maps API data.
+- `getWeatherCondition(code)` and `getWeatherEmoji(code)` map Open-Meteo weather codes.
+- `renderCurrent(data)` updates current conditions.
+- `renderForecast(days)` renders exactly seven forecast cards.
+- `formatTemperature(celsius)` converts stored Celsius values only for display.
 
-No package installation, build step, API key, or server is required. The selected display font is loaded from Google Fonts when an internet connection is available; local fallback fonts are used otherwise.
+## SkillMe Internship Milestone
 
-## JavaScript guide
+**Full Stack Developer Internship — Week 3**
 
-- `sampleWeather` stores current conditions and exactly seven forecast entries. All stored temperatures are Celsius.
-- `getWeatherEmoji(condition)` returns the corresponding weather emoji for sunny, cloudy, rain, storm, snow, and clear conditions.
-- `toFahrenheit(celsius)` applies `(celsius * 9 / 5) + 32`.
-- `formatTemperature(celsius)` formats a Celsius source value for the currently selected unit.
-- `renderCurrent(data)` updates the current-weather card, city labels, emoji, details, and condition-based background.
-- `renderForecast(days)` creates all forecast cards with a template literal.
-- `renderWeather()` re-renders the current conditions and forecast after a unit change, without modifying the source temperatures.
-- The search form prevents page reload, validates blank input, and updates the displayed city using the sample weather object.
+- [x] Open-Meteo geocoding integrated.
+- [x] Open-Meteo forecast API integrated.
+- [x] City search displays live weather.
+- [x] Seven-day forecast displayed.
+- [x] Loading and error states implemented.
+- [x] Celsius/Fahrenheit toggle preserved.
+- [x] Responsive Week 2 design maintained.
+- [x] Optional geolocation supported.
+- [x] No API key or Week 4 feature added.
 
-## SkillMe internship milestone
-
-**Full Stack Developer Internship — Week 2**
-
-- [x] Sample current weather object and seven-entry forecast array created.
-- [x] Current conditions and forecast render dynamically.
-- [x] Weather emoji mapping implemented.
-- [x] Celsius/Fahrenheit toggle updates current and forecast temperatures.
-- [x] Search validation and city-name updates implemented without API integration.
-- [x] Responsive design and mobile forecast scrolling maintained.
-- [x] HTML, CSS, and JavaScript remain in separate files.
-- [x] Requirement checks and Git commit completed.
-
-Suggested commit message: `Week 2: Implement dynamic weather rendering and temperature conversion`
+Suggested commit message: `Week 3: Integrate Open-Meteo API for live weather data`

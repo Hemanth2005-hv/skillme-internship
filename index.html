@@ -153,26 +153,60 @@
       </main>
 
       <footer class="footer">
-        <a class="brand brand--footer" href="#top" aria-label="WeatherNow home">
-          <span class="brand__mark" aria-hidden="true">☀</span>
-          <span class="brand__name">Weather<span>Now</span></span>
-        </a>
-        <nav class="footer__nav" aria-label="Footer navigation">
-          <a href="#top">Home</a>
-          <a href="#search-title">Search</a>
-          <a href="#current-title">Current weather</a>
-          <a href="#forecast-title">Forecast</a>
-        </nav>
-        <nav class="footer__social" aria-label="Social and contact links">
-          <a
-            href="https://github.com/Hemanth2005-hv/-Weatherly"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        </nav>
-        <span class="footer__note">WEEK 3 · LIVE WEATHER</span>
+        <div class="footer__inner">
+          <div class="footer__main">
+            <section class="footer__brand-column" aria-label="About WeatherNow">
+              <a class="brand brand--footer" href="#top" aria-label="WeatherNow home">
+                <span class="brand__mark" aria-hidden="true">☀</span>
+                <span class="brand__name">Weather<span>Now</span></span>
+              </a>
+              <p class="footer__description">
+                Real-time weather updates and a seven-day forecast, powered by Open-Meteo.
+              </p>
+            </section>
+
+            <nav class="footer__column" aria-label="Weather features">
+              <h2 class="footer__heading">Features</h2>
+              <a href="#current-title"><span aria-hidden="true">☼</span> Live weather updates</a>
+              <a href="#forecast-title"><span aria-hidden="true">☁</span> 7-day forecast</a>
+              <a href="#search-title"><span aria-hidden="true">⌕</span> City search &amp; location</a>
+            </nav>
+
+            <nav class="footer__column" aria-label="Weather data sources">
+              <h2 class="footer__heading">Data source</h2>
+              <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+                Open-Meteo API <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">
+                API documentation <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+                License (CC BY 4.0) <span aria-hidden="true">↗</span>
+              </a>
+            </nav>
+
+            <section class="footer__column footer__settings" aria-label="Current settings">
+              <h2 class="footer__heading">Current settings</h2>
+              <div class="footer__setting-list">
+                <button class="footer__setting" id="footer-unit-toggle" type="button" aria-label="Switch temperature units">
+                  °C
+                </button>
+                <span class="footer__setting" aria-label="Automatic timezone">
+                  <span aria-hidden="true">◷</span> Auto timezone
+                </span>
+              </div>
+            </section>
+          </div>
+
+          <div class="footer__bottom">
+            <span>© 2026 WeatherNow. Built for SkillMe.</span>
+            <nav class="footer__bottom-links" aria-label="Footer links">
+              <a href="#top">Back to top</a>
+              <a href="https://github.com/Hemanth2005-hv/-Weatherly" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="footer__note">WEEK 3 · LIVE WEATHER</span>
+            </nav>
+          </div>
+        </div>
       </footer>
     </div>
   </body>

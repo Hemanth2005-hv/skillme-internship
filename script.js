@@ -16,6 +16,7 @@ const currentWeatherIcon = document.querySelector("#current-weather-icon");
 const windSpeed = document.querySelector("#wind-speed");
 const humidity = document.querySelector("#humidity");
 const unitToggle = document.querySelector("#unit-toggle");
+const footerUnitToggle = document.querySelector("#footer-unit-toggle");
 const forecastList = document.querySelector("#forecast-list");
 const datePill = document.querySelector("#date-pill");
 const currentDate = document.querySelector("#current-date");
@@ -220,13 +221,16 @@ function updateUnitToggle() {
   unitToggle.textContent = `°${unit}`;
   unitToggle.setAttribute("aria-label", `Switch temperatures to ${nextUnit === "C" ? "Celsius" : "Fahrenheit"}`);
   unitToggle.setAttribute("aria-pressed", String(unit === "F"));
+  footerUnitToggle.textContent = `°${unit}`;
+  footerUnitToggle.setAttribute("aria-label", `Switch temperatures to ${nextUnit === "C" ? "Celsius" : "Fahrenheit"}`);
+  footerUnitToggle.setAttribute("aria-pressed", String(unit === "F"));
 }
 
 function renderWeather() {
+  updateUnitToggle();
   if (!weatherData) return;
   renderCurrent(weatherData.current);
   renderForecast(weatherData.daily);
-  updateUnitToggle();
 }
 
 function setLoading(isLoading) {
@@ -336,6 +340,8 @@ unitToggle.addEventListener("click", () => {
   unit = unit === "C" ? "F" : "C";
   renderWeather();
 });
+
+footerUnitToggle.addEventListener("click", () => unitToggle.click());
 
 updateDate();
 updateUnitToggle();

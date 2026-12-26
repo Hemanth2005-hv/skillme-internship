@@ -1,60 +1,150 @@
-# WeatherNow – Real-Time Weather Dashboard
+# WeatherNow - Real-Time Weather Dashboard
 
 ## Project Overview
 
-WeatherNow is a responsive weather dashboard completed for the SkillMe Full Stack Developer internship. It uses real-time weather data from Open-Meteo and preserves the dynamic weather experience developed during Week 2.
+WeatherNow is a responsive, real-time weather dashboard built as the final milestone of the SkillMe Full Stack Developer internship. It combines city search, live Open-Meteo data, persistent favourite cities, temperature-unit preferences, and accessible responsive controls in a no-build vanilla JavaScript application.
+
+## Project Description
+
+Users can search for a city or use their browser location to view:
+
+- Current temperature and weather condition
+- Wind speed and humidity
+- A seven-day weather forecast
+- Celsius or Fahrenheit temperature units
+- Saved favourite cities that load instantly
+
+The application was developed across four weeks:
+
+- **Week 1:** Static HTML and CSS dashboard
+- **Week 2:** Dynamic JavaScript rendering and temperature conversion
+- **Week 3:** Open-Meteo geocoding and forecast integration
+- **Week 4:** LocalStorage persistence, favourites, accessibility, and responsive deployment preparation
 
 ## Features
 
-- City search through the Open-Meteo Geocoding API.
-- Real-time current temperature, condition, wind speed, and humidity.
-- Exactly seven daily forecast cards.
-- Open-Meteo weather-code mapping with readable descriptions and emojis.
-- Celsius/Fahrenheit toggle that converts directly from original Celsius API values.
-- Loading, empty-input, city-not-found, network, API, and incomplete-data states.
-- Optional browser geolocation with permission and availability handling.
-- Responsive layout and horizontally scrollable forecasts on mobile.
+- City search with Open-Meteo Geocoding
+- Live current weather and exactly seven forecast cards
+- Favourite city chips with save and remove controls
+- Duplicate prevention using normalized city names and coordinates
+- Persistent favourites using `LocalStorage`
+- Automatic restoration of the last successful city search
+- Persistent Celsius/Fahrenheit preference
+- Browser geolocation support
+- Loading, validation, and friendly error states
+- Responsive desktop, tablet, and 375px mobile layouts
+- Horizontally scrollable mobile forecast cards
+- Semantic HTML, labels, keyboard focus states, and ARIA live feedback
+- Reduced-motion support
 
-## Technologies
+## Technologies Used
 
 - HTML5
 - CSS3, Flexbox, and CSS Grid
 - Vanilla JavaScript ES6+
-- Fetch API and async/await
-- Open-Meteo Geocoding and Forecast REST APIs
+- Fetch API
+- Async/Await
+- Open-Meteo REST APIs
+- Browser LocalStorage
+- CSS media queries
 - Git and GitHub
 
-No API key or backend service is required.
+No API key, framework, package installation, or backend is required.
 
 ## Open-Meteo API Integration
 
-1. Enter a city name.
-2. `getCoordinates(city)` calls the Geocoding API and retrieves its latitude and longitude.
-3. `getWeather(lat, lon)` requests current conditions and seven daily forecast records.
-4. `mapWeatherResponse(location, forecast)` converts Open-Meteo fields into the existing `weatherData` structure.
-5. Existing rendering functions update the dashboard and forecast cards.
+City searches use the Open-Meteo Geocoding API:
 
-Example endpoints:
+```text
+https://geocoding-api.open-meteo.com/v1/search?name=Hyderabad&count=1&language=en&format=json
+```
 
-- `https://geocoding-api.open-meteo.com/v1/search?name=Hyderabad&count=1&language=en&format=json`
-- `https://api.open-meteo.com/v1/forecast?latitude=17.385&longitude=78.486&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`
+Weather requests use the Open-Meteo Forecast API:
+
+```text
+https://api.open-meteo.com/v1/forecast
+```
+
+The app requests current temperature, humidity, weather code, and wind speed, plus seven daily weather-code and temperature records. Favourite cities reuse saved coordinates and do not call the Geocoding API again.
+
+## Favourite Cities
+
+Favourite cities are maintained in a JavaScript array and stored under the meaningful LocalStorage key `weatherNowFavorites`. Each entry contains:
+
+```javascript
+{
+  name: "Hyderabad",
+  latitude: 17.385,
+  longitude: 78.4867
+}
+```
+
+City names are trimmed and compared without case sensitivity. Coordinates provide an additional duplicate check. Removing a favourite updates the UI and storage immediately.
+
+## LocalStorage Implementation
+
+The project uses the following keys:
+
+| Key | Purpose |
+| --- | --- |
+| `weatherNowFavorites` | Persisted favourite city objects |
+| `weatherNowLastCity` | Most recent successful city or saved-city load |
+| `weatherNowUnit` | Selected Celsius or Fahrenheit unit |
+
+Stored JSON is validated inside reusable try/catch helpers. Invalid or corrupted values fall back safely without blocking the app.
+
+## Screenshots
+
+Add final screenshots below after visual verification:
+
+- Desktop dashboard: `screenshots/weather-now-desktop.png`
+- Mobile dashboard at 375px: `screenshots/weather-now-mobile.png`
+- Saved favourite cities: `screenshots/weather-now-favourites.png`
+
+## Live Deployment
+
+Live deployment URL: **Not yet added. Deploy the project to enable this section.**
+
+GitHub repository: [Hemanth2005-hv/-Weatherly](https://github.com/Hemanth2005-hv/-Weatherly)
 
 ## Installation
 
 No package installation or build step is required.
 
-1. Clone or open the existing WeatherNow repository.
+1. Clone the repository.
 2. Open the `SkillMe-Weather-App` folder.
-3. Open `index.html` directly in a browser, or use the VS Code Live Server extension.
-4. An internet connection is required for live Open-Meteo requests.
+3. Open `index.html` directly, or serve the folder with VS Code Live Server.
 
-## How to Run
+## How to Run Locally
 
-- Search for Hyderabad, Bangalore, Chennai, Pune, or another city.
-- Search for a fake city to verify city-not-found handling.
-- Submit an empty field to verify validation.
-- Use the `°C`/`°F` button to switch temperature units.
-- Use **Use my location** to fetch weather using browser geolocation.
+```powershell
+cd SkillMe-Weather-App
+python -m http.server 5500
+```
+
+Then open `http://localhost:5500` in a browser.
+
+Test the app with:
+
+- Hyderabad or Bangalore searches
+- A duplicate favourite-city save
+- Favourite city loading and removal
+- Page refresh and browser reopen
+- Celsius/Fahrenheit switching
+- Browser geolocation
+- A 375px mobile viewport
+- Keyboard-only navigation
+
+## GitHub Pages Deployment
+
+The repository can be deployed with GitHub Pages:
+
+1. Push the project to the `main` branch.
+2. Open the repository **Settings > Pages**.
+3. Select **Deploy from a branch**.
+4. Choose `main` and the repository root.
+5. Wait for GitHub to publish the site.
+6. Replace the live URL placeholder above with the published URL.
 
 ## Project Structure
 
@@ -68,26 +158,17 @@ SkillMe-Weather-App/
 
 ## JavaScript Guide
 
-- `getCoordinates(city)` performs geocoding and validates API results.
-- `getWeather(lat, lon)` fetches the current weather and seven-day forecast.
-- `mapWeatherResponse(location, forecast)` validates and maps API data.
-- `getWeatherCondition(code)` and `getWeatherEmoji(code)` map Open-Meteo weather codes.
-- `renderCurrent(data)` updates current conditions.
-- `renderForecast(days)` renders exactly seven forecast cards.
-- `formatTemperature(celsius)` converts stored Celsius values only for display.
+- `getCoordinates(city)` obtains location coordinates
+- `getWeather(lat, lon)` obtains live weather
+- `mapWeatherResponse(location, forecast)` validates and maps API data
+- `loadFavorites()` and `saveFavorites()` manage persisted favourites
+- `addFavorite(city)` and `removeFavorite(city)` update favourites
+- `renderFavorites()` renders clickable favourite chips
+- `formatTemperature(celsius)` converts original Celsius values for display
+- `initializeApp()` restores preferences and the last searched city
 
-## SkillMe Internship Milestone
+## Internship Information
 
-**Full Stack Developer Internship — Week 3**
+**SkillMe Full Stack Developer Internship**
 
-- [x] Open-Meteo geocoding integrated.
-- [x] Open-Meteo forecast API integrated.
-- [x] City search displays live weather.
-- [x] Seven-day forecast displayed.
-- [x] Loading and error states implemented.
-- [x] Celsius/Fahrenheit toggle preserved.
-- [x] Responsive Week 2 design maintained.
-- [x] Optional geolocation supported.
-- [x] No API key or Week 4 feature added.
-
-Suggested commit message: `Week 3: Integrate Open-Meteo API for live weather data`
+**Final milestone:** Week 4 — Favourite cities, LocalStorage, responsive design, accessibility, documentation, and deployment

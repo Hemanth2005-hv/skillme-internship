@@ -23,6 +23,7 @@
 
 html {
   min-width: 320px;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
@@ -404,6 +405,100 @@ a:focus-visible {
 
 .search-message--success {
   color: #258366;
+}
+
+.favorites-section {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgb(232 238 245 / 90%);
+  border-radius: var(--radius-medium);
+  background: rgb(255 255 255 / 82%);
+}
+
+.favorites-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.favorites-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+}
+
+.button--save {
+  min-height: 40px;
+  border: 1px solid #bcd1f7;
+  background: #edf4ff;
+  color: var(--color-primary-dark);
+}
+
+.button--save:hover,
+.button--save:focus-visible {
+  border-color: #87acf4;
+  background: #fff;
+  box-shadow: 0 6px 14px rgb(52 120 246 / 12%);
+}
+
+.favorites-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.favorites-empty {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.favorite-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dbe6f5;
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.favorite-chip__city,
+.favorite-chip__remove {
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.favorite-chip__city {
+  padding: 0 8px 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.favorite-chip__remove {
+  width: 38px;
+  color: #7a8798;
+  font-size: 18px;
+}
+
+.favorite-chip__city:hover,
+.favorite-chip__remove:hover,
+.favorite-chip:focus-within {
+  background: #edf4ff;
+  color: var(--color-primary-dark);
+}
+
+.favorite-chip__city:focus-visible,
+.favorite-chip__remove:focus-visible,
+.button--save:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid #9dbfff;
+  outline-offset: -3px;
 }
 
 .current-section {
@@ -1134,6 +1229,18 @@ button.footer__setting:focus-visible {
   .search-message {
     grid-column: 1;
     margin-top: -10px;
+  }
+
+  .favorites-section {
+    padding: 16px;
+  }
+
+  .favorites-heading {
+    align-items: flex-end;
+  }
+
+  .favorites-list {
+    gap: 7px;
   }
 
   .current-section,
